@@ -3,7 +3,7 @@ import pandas as pd
 import sys
 import os
 
-SERPAPI_KEY = "6bac3e4d8a0d7322d6329c54d4ef6db5ee8a795816577fc282c07409e3300b1d"
+SERPAPI_KEY = os.environ.get("SERPAPI_KEY")
 MAX_RESULTS = 10
 
 def rechercher_profils(plateforme, query, pays):
@@ -26,6 +26,10 @@ def rechercher_profils(plateforme, query, pays):
         return []
 
 def main():
+    if not SERPAPI_KEY:
+        print("Variable d'environnement SERPAPI_KEY manquante", file=sys.stderr)
+        sys.exit(1)
+
     if len(sys.argv) < 5:
         print("Usage: python leads.py <pays> <domaine> <poste> <chemin_complet_fichier>", file=sys.stderr)
         sys.exit(1)
